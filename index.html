@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKS Program Takip Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Ana Sayfa -->
+    <div id="homePage" class="page active">
+        <header class="header">
+            <h1 class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                YKS Program Takip
+            </h1>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="date-display">
+                <h2 id="currentDate"></h2>
+                <p id="currentDay"></p>
+            </div>
+
+            <div class="summary-cards">
+                <div class="card today-plan">
+                    <h3><i class="fas fa-calendar-day"></i> Bugünkü Plan</h3>
+                    <div id="todayPlanContent">
+                        <p>Henüz plan eklenmemiş</p>
+                    </div>
+                </div>
+
+                <div class="card weekly-overview">
+                    <h3><i class="fas fa-calendar-week"></i> Haftalık Özet</h3>
+                    <div id="weeklyOverviewContent">
+                        <p>Bu hafta toplam <span id="weeklyTotalHours">0</span> saat çalışma planlandı</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="dailyRecordBtn">
+                    <i class="fas fa-plus"></i>
+                    Günlük Çalışma Kaydı
+                </button>
+                <button class="btn btn-secondary" id="weeklyProgramBtn">
+                    <i class="fas fa-calendar-alt"></i>
+                    Haftalık Program
+                </button>
+                <button class="btn btn-info" id="analyticsBtn">
+                    <i class="fas fa-chart-bar"></i>
+                    Analiz & İstatistikler
+                </button>
+            </div>
+
+            <div class="motivation-quote">
+                <div class="quote-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="dailyQuote"></p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Haftalık Program Sayfası -->
+    <div id="weeklyProgramPage" class="page">
+        <header class="header">
+            <button class="back-btn" onclick="showPage('homePage')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Haftalık Program</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="program-container">
+                <div class="day-card" data-day="monday">
+                    <h3>Pazartesi</h3>
+                    <div class="schedule-list" id="mondaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('monday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="tuesday">
+                    <h3>Salı</h3>
+                    <div class="schedule-list" id="tuesdaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('tuesday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="wednesday">
+                    <h3>Çarşamba</h3>
+                    <div class="schedule-list" id="wednesdaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('wednesday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="thursday">
+                    <h3>Perşembe</h3>
+                    <div class="schedule-list" id="thursdaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('thursday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="friday">
+                    <h3>Cuma</h3>
+                    <div class="schedule-list" id="fridaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('friday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="saturday">
+                    <h3>Cumartesi</h3>
+                    <div class="schedule-list" id="saturdaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('saturday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+
+                <div class="day-card" data-day="sunday">
+                    <h3>Pazar</h3>
+                    <div class="schedule-list" id="sundaySchedule"></div>
+                    <button class="add-schedule-btn" onclick="addSchedule('sunday')">
+                        <i class="fas fa-plus"></i> Ders Ekle
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Günlük Çalışma Kaydı Sayfası -->
+    <div id="dailyRecordPage" class="page">
+        <header class="header">
+            <button class="back-btn" onclick="showPage('homePage')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Günlük Çalışma Kaydı</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="record-form">
+                <div class="form-group">
+                    <label for="recordDate">Tarih</label>
+                    <input type="date" id="recordDate" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Ders</label>
+                    <select id="subject" class="form-input">
+                        <option value="">Ders Seçin</option>
+                        <option value="matematik">Matematik</option>
+                        <option value="fizik">Fizik</option>
+                        <option value="kimya">Kimya</option>
+                        <option value="biyoloji">Biyoloji</option>
+                        <option value="turkce">Türkçe</option>
+                        <option value="tarih">Tarih</option>
+                        <option value="cografya">Coğrafya</option>
+                        <option value="felsefe">Felsefe</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">Konu Başlığı</label>
+                    <input type="text" id="topic" class="form-input" placeholder="Örn: Fonksiyonlar, Organik Kimya">
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Çalışma Süresi (dakika)</label>
+                    <input type="number" id="duration" class="form-input" placeholder="60" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Günün Notu</label>
+                    <textarea id="notes" class="form-textarea" placeholder="Bugün nasıl geçti? Neler öğrendin?"></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveDailyRecord()">
+                    <i class="fas fa-save"></i>
+                    Kaydet
+                </button>
+            </div>
+
+            <div class="history-section">
+                <h3>Geçmiş Kayıtlar</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Analiz Sayfası -->
+    <div id="analyticsPage" class="page">
+        <header class="header">
+            <button class="back-btn" onclick="showPage('homePage')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Analiz & İstatistikler</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Son 7 Gün Toplam</h3>
+                    <div class="stat-value" id="last7DaysTotal">0 saat</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Ortalama Günlük</h3>
+                    <div class="stat-value" id="averageDaily">0 saat</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>En Çok Çalışılan Ders</h3>
+                    <div class="stat-value" id="mostStudiedSubject">-</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Bu Hafta Hedef</h3>
+                    <div class="stat-value" id="weeklyGoal">0/40 saat</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Son 7 Günlük Çalışma Grafiği</h3>
+                <canvas id="studyChart" width="400" height="200"></canvas>
+            </div>
+
+            <div class="subject-breakdown">
+                <h3>Derslere Göre Dağılım</h3>
+                <div id="subjectBreakdown" class="breakdown-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for adding schedule -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ders Ekle</h3>
+                <button class="close-btn" onclick="closeScheduleModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="scheduleSubject">Ders</label>
+                    <input type="text" id="scheduleSubject" class="form-input" placeholder="Matematik, Fizik, vb.">
+                </div>
+                <div class="form-group">
+                    <label for="scheduleTime">Saat</label>
+                    <input type="text" id="scheduleTime" class="form-input" placeholder="09:00 - 10:30">
+                </div>
+                <div class="form-group">
+                    <label for="scheduleTopic">Konu</label>
+                    <input type="text" id="scheduleTopic" class="form-input" placeholder="Fonksiyonlar, Organik Kimya">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeScheduleModal()">İptal</button>
+                <button class="btn btn-primary" onclick="saveSchedule()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
